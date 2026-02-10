@@ -1,0 +1,215 @@
+{
+    "info": {
+        "name": "BFHL API Collection",
+        "description": "Complete collection of BFHL API endpoints for testing",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/health",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "health"
+                    ]
+                },
+                "description": "Check if the server is running"
+            }
+        },
+        {
+            "name": "Fibonacci",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"fibonacci\": 7\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/bfhl",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "bfhl"
+                    ]
+                },
+                "description": "Generate Fibonacci series up to N terms"
+            }
+        },
+        {
+            "name": "Prime Numbers",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"prime\": [2, 4, 7, 9, 11]\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/bfhl",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "bfhl"
+                    ]
+                },
+                "description": "Filter prime numbers from array"
+            }
+        },
+        {
+            "name": "LCM",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"lcm\": [12, 18, 24]\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/bfhl",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "bfhl"
+                    ]
+                },
+                "description": "Calculate Least Common Multiple"
+            }
+        },
+        {
+            "name": "HCF",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"hcf\": [24, 36, 60]\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/bfhl",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "bfhl"
+                    ]
+                },
+                "description": "Calculate Highest Common Factor"
+            }
+        },
+        {
+            "name": "AI Question",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"AI\": \"What is the capital city of Maharashtra?\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/bfhl",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "bfhl"
+                    ]
+                },
+                "description": "Get single-word AI answer using Gemini"
+            }
+        },
+        {
+            "name": "Error: Multiple Keys",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"fibonacci\": 5,\n  \"prime\": [2, 3]\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/bfhl",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "bfhl"
+                    ]
+                },
+                "description": "Test error handling - should fail with multiple keys"
+            }
+        },
+        {
+            "name": "Error: Invalid Key",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"invalid\": 123\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/bfhl",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "bfhl"
+                    ]
+                },
+                "description": "Test error handling - should fail with invalid operation"
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        }
+    ]
+}
